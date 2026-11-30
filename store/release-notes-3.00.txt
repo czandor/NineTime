@@ -1,0 +1,5 @@
+⌚ NineTime 3.00 adds Pebble Time 2 and Pebble Round 2 support. The original four Pebble platforms are still supported.
+
+🔢 Redrawn digital numerals and analog faces take advantage of the larger displays.
+🎨 Updated weather, status and activity icons include hand-drawn pixel art for the shoes, mute and connection indicators.
+🔠 Sidebar and information-row text can use larger sizes on Time 2 and Round 2. Icons and labels have more space between them.

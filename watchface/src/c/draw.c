@@ -2,6 +2,25 @@
 #include "draw.h"
 #include "colors.h"
 
+typedef struct {
+  const char *key;
+  int8_t offset;
+  uint8_t height;
+} TextFont;
+
+static const TextFont text_fonts[] = {
+  {TEXTFONT, FONT_OFFSET, FONT_HEIGHT},
+  {TEXTFONTSMALL, FONT_SMALL_OFFSET, FONT_SMALL_HEIGHT},
+  {TEXTFONTTINY, FONT_TINY_OFFSET, FONT_TINY_HEIGHT},
+#ifdef LARGE_STATUS_FONTS
+  {FONT_KEY_GOTHIC_14_BOLD, -5, 9},
+#endif
+};
+
+uint8_t get_text_height(uint8_t size) {
+  return text_fonts[size].height;
+}
+
 ////////////////// DRAW FUNCTIONS  ///////////////////////////////////////////////////////////////////////////////////////////
 
 void draw_bitmap(GContext *ctx, int imageresource, GRect iconrect, uint8_t iconColor, uint8_t bgColor){
@@ -45,24 +64,29 @@ uint8_t write_text2(GContext * ctx, const char *text, uint8_t small, const char 
 	  APP_LOG(APP_LOG_LEVEL_DEBUG, "write_text2:%s, x:%d, y:%d",text,x,y);
 	#endif 
   graphics_context_set_text_color(ctx, intToColor(color));
-  GFont font=fonts_get_system_font((small)?((small==1)?TEXTFONTSMALL:TEXTFONTTINY):TEXTFONT);
-  /*if(small==3){
-    small=0;
-    font=fonts_get_system_font(FONT_KEY_GOTHIC_24);
-  }*/
-  GFont font2=fonts_get_system_font((small2)?((small2==1)?TEXTFONTSMALL:TEXTFONTTINY):TEXTFONT);
-  int16_t offset=(small)?((small==1)?FONT_SMALL_OFFSET:FONT_TINY_OFFSET):FONT_OFFSET;
-  int16_t offset2=(small2)?((small2==1)?FONT_SMALL_OFFSET:FONT_TINY_OFFSET):FONT_OFFSET;
-  uint8_t height=(small)?((small==1)?FONT_SMALL_HEIGHT:FONT_TINY_HEIGHT):FONT_HEIGHT;
+  bool has_suffix = text2[0] != '\0';
+  bool percent = has_suffix && small2 == 2 && strcmp(text2, "%") == 0;
+  if (!has_suffix) padding.w = 0;
+#ifdef LARGE_STATUS_FONTS
+  while (small < FONT_MIN_SIZE && bound.size.w > 0) {
+    int16_t width = get_text_size(text, small, 0).w + padding.w;
+    if (has_suffix) width += percent ? ICON_SIZE(8) : get_text_size(text2, small2, 0).w;
+    if (width <= bound.size.w) break;
+    ++small;
+    if (has_suffix && !percent && small2 < FONT_MIN_SIZE) ++small2;
+  }
+#endif
+  GFont font = fonts_get_system_font(text_fonts[small].key);
+  GFont font2 = fonts_get_system_font(text_fonts[small2].key);
+  int16_t offset = text_fonts[small].offset;
+  int16_t offset2 = text_fonts[small2].offset;
+  uint8_t height = text_fonts[small].height;
   
   
   GSize size2=GSize(0,0);
-  if(text2[0]==(char)0) {
-    padding.w=0;
-  }
-  else {
-    if(small2==2 && strcmp(text2, "%")==0){
-      size2=GSize(8,9);
+  if (has_suffix) {
+    if(percent){
+      size2=GSize(ICON_SIZE(8),ICON_SIZE(9));
       //IMAGE_PERCENTSMALL
     }
     //else size2=graphics_text_layout_get_content_size(text2, font2, GRect(0,0,bound.size.w,bound.size.h), GTextOverflowModeWordWrap, GTextAlignmentCenter);
@@ -72,7 +96,7 @@ uint8_t write_text2(GContext * ctx, const char *text, uint8_t small, const char 
     }
     else if(small > small2){
       if(padding.h) offset+=(offset-offset2)/((uint16_t)100/padding.h);
-      height=(small2)?((small2==1)?FONT_SMALL_HEIGHT:FONT_TINY_HEIGHT):FONT_HEIGHT;
+      height=text_fonts[small2].height;
     }
     else offset2+=padding.h;
   }
@@ -86,20 +110,55 @@ uint8_t write_text2(GContext * ctx, const char *text, uint8_t small, const char 
   if(strcmp(text, "100") == 0) write_text2(ctx, "1", small, "00", small,GSize((small==1)?-2:-1,0),GRect(bound.origin.x+x, bound.origin.y,size.w , bound.size.h),alignment,color);
   else 
     graphics_draw_text(ctx, text, font, GRect(bound.origin.x+x, bound.origin.y+offset,size.w , bound.size.h), GTextOverflowModeWordWrap, alignment, NULL);
-  if(text2[0]!=(char)0){
-    if(small2==2 && strcmp(text2, "%")==0) draw_bitmap(ctx, RESOURCE_ID_IMAGE_PERCENTSMALL,GRect(bound.origin.x+x+size.w+padding.w, bound.origin.y+offset2+5,size2.w , size2.h), color, 64);
+  if(has_suffix){
+    if(percent) {
+      int16_t percent_y = bound.origin.y + offset2 + 14 - size2.h;
+#ifdef LARGE_STATUS_FONTS
+      const int16_t digit_height = get_text_height(small);
+      percent_y = bound.origin.y + ((digit_height > size2.h) ? digit_height - size2.h : 0);
+      if (height < size2.h) height = size2.h;
+#endif
+      draw_bitmap(ctx, RESOURCE_ID_IMAGE_PERCENTSMALL,
+                  GRect(bound.origin.x+x+size.w+padding.w, percent_y,size2.w,size2.h), color, 64);
+    }
     else graphics_draw_text(ctx, text2, font2, GRect(bound.origin.x+x+size.w+padding.w, bound.origin.y+offset2,size2.w , bound.size.h), GTextOverflowModeWordWrap, alignment, NULL);
   } 
   return height;
 }
 GSize get_text_size(const char *szoveg,uint8_t small,uint16_t width){
   //GFont font=fonts_get_system_font((small)?((small==1)?TEXTFONTSMALL:TEXTFONTTINY):TEXTFONT);
-  return graphics_text_layout_get_content_size(szoveg, fonts_get_system_font((small)?((small==1)?TEXTFONTSMALL:TEXTFONTTINY):TEXTFONT), GRect(0,0,(width == 0)?2000:width,100), GTextOverflowModeWordWrap, GTextAlignmentCenter);
+  return graphics_text_layout_get_content_size(szoveg, fonts_get_system_font(text_fonts[small].key), GRect(0,0,(width == 0)?2000:width,100), GTextOverflowModeWordWrap, GTextAlignmentCenter);
 }
+
+void draw_icon_number(GContext *ctx, const char *text, GRect interior, uint8_t color) {
+  uint8_t size = 0;
+  while (size < FONT_MIN_SIZE &&
+         (get_text_height(size) > interior.size.h || get_text_size(text, size, 0).w > interior.size.w)) {
+    ++size;
+  }
+  const int16_t top = interior.origin.y + (interior.size.h - get_text_height(size)) / 2;
+  write_text2(ctx, text, size, "", 0, GSize(0, 0), GRect(interior.origin.x, top, interior.size.w, 30),
+              GTextAlignmentCenter, color);
+}
+
+void draw_date_number(GContext *ctx, uint8_t day, GRect icon, uint8_t color) {
+  char text[3];
+  snprintf(text, sizeof(text), "%d", day);
+#ifdef LARGE_STATUS_FONTS
+  const int16_t inset = ICON_SIZE(3);
+  draw_icon_number(ctx, text, grect_inset(icon, GEdgeInsets(inset)), color);
+#else
+  const int16_t left = (day >= 10 && day < 20) ? 1 : 2;
+  write_text2(ctx, text, 0, "", 0, GSize(0, 0),
+              GRect(icon.origin.x + left, icon.origin.y + DATE_NUMBER_Y, icon.size.w - left - 2, 30),
+              GTextAlignmentCenter, color);
+#endif
+}
+
 void draw_derror(GContext * ctx,uint8_t bgColor,uint8_t textColor,GPoint point){
   graphics_context_set_fill_color(ctx,intToColor(bgColor));
   graphics_fill_rect(ctx, GRect(point.x,point.y,9,10), 1, GCornersAll );
-  write_text2(ctx,"x",2,"",0,GSize(0,0),GRect(point.x,
+  write_text2(ctx,"x",FONT_MIN_SIZE,"",0,GSize(0,0),GRect(point.x,
                                          point.y,
                                          9,
                                          30),

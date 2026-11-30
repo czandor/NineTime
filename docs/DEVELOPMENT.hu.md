@@ -74,8 +74,7 @@ Set-Location watchface
 pebble build
 ~~~
 
-A célplatformok jelenleg az eredeti `aplite`, `basalt`, `chalk`, `diorite` platformok.
-A PBT2/Emery elrendezése a 3.xx verzió külön következő feladata.
+A build célplatformjai `aplite`, `basalt`, `chalk`, `diorite`, `emery` és `gabbro`.
 
 Minden kiadáshoz a lefordított PBW-t is publikálni kell, két helyre:
 
@@ -86,11 +85,32 @@ A kiadás címkéje a forrás megfelelő commitjára mutasson. Mindkét letölt�
 ellenőrző összege egyezzen a kiadott builddel. Csak a forrás vagy a settings
 feltöltése nem teljes kiadás.
 
+## Time 2 és Round 2 szövegméretezése
+
+Az Emery és a Gabbro vízszintes sávjának dinamikus felirata Gothic Bold 28-ról
+indul, és szükség szerint 24-re, 18-ra vagy 14-re vált. Az ikonok mellett és
+alatt is nagyobb mérettel próbálkozik. Ellenőrző példa az alsó `PEBBLE`
+felirat, egy hosszabb felirat, valamint az akkumulátor és az időjárás értékei.
+
+## Ikonok platformonként
+
+- Ahol a Time 2 kézi pixelrajzot kapott, a Pebble Time az eredeti ikont
+  használja. A Time 2 kézi rajzai a `watchface/artwork/status-pixels.json`
+  fájlban vannak. A hangszóró 15×20-as, fehér szegélye a második ikonszínt használja.
+- A Time 2 „Nincs kapcsolat” ikonja kézi pixelrajz. A telefon külön gombja 3×3
+  pixel. A Time 2 pulzusikonjai vektorosak. A Pebble 2 az eredeti pixelrajzokat
+  használja.
+- A zivatarikon villámának belseje átlátszó.
+- A Gabbro az Emery ikonfájljait használja azonos pixelméretben. A kerek
+  kijelző nagyobb helyet ad az ikonok körül.
+
 ## Helyi emulátor Windows alatt
 
 Ezen a gépen a külön `NineTimeSDK` WSL2-környezetben van az Ubuntu 24.04 és a
 Pebble SDK. A korábbi Debian környezetet nem használja. A Linux fájlrendszere és a
-letöltések az ignorált `local-only/emulator/` mappában vannak.
+letöltések a projektek közös `../local-only/emulator/` mappájában vannak. A NineTime
+projekt a `C:\andor\Pebble\NineTime\` könyvtárba került; a regisztrált WSL-lemez
+eredeti helye változatlan maradt.
 
 Indítás a projekt gyökeréből (fordítással együtt):
 

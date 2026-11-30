@@ -167,10 +167,13 @@ function showConfiguration(){
   localStorage.setItem('watchinfoToken',token); 
   localStorage.setItem('watchinfoPlatform',watch.platform); 
   localStorage.setItem('watchinfoModel',watch.model); 
+
+  // The current hosted configurator serves round controls under chalk.
+  var configurationPlatform = watch.platform === 'gabbro' ? 'chalk' : watch.platform;
   
   Pebble.openURL(configurl+"?"+vars.getEpoch()+
                            "&token="+localStorage.getItem('watchinfoToken')+
-                           "&platform="+localStorage.getItem('watchinfoPlatform')+
+                           "&platform="+configurationPlatform+
                            "&model="+localStorage.getItem('watchinfoModel')+
                            "&batt="+localStorage.getItem('pebbleBatt')+
                            "&h24="+localStorage.getItem('pebbleH24')+

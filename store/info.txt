@@ -1,0 +1,13 @@
+⌚ NineTime is a free, customizable Pebble watchface by Andor Czafik. Its six original digital typefaces and three analog faces gave it its name.
+
+🎨 Set colors and digital typefaces by digit, number or hour. Choose where the sidebars and information rows go and what they show.
+🌤️ See the current weather and the next 24 hours' forecast with Open-Meteo or MET Norway. Pick a city or use your phone's location. No account or API key is needed.
+👟 Show steps and heart rate on watches that support them.
+📅 See upcoming holidays and show day and month names in your language.
+⏱️ Keep seconds visible or reveal them with a tap or shake.
+🛠️ Show your own text or data with a custom info script.
+📱 Customize your watchface from your phone and preview your settings.
+
+⌚ Works on Pebble Classic, Pebble Steel, Pebble Time, Pebble Time Steel, Pebble Time Round, Pebble 2, Pebble 2 SE, Pebble Time 2 and Pebble Round 2.
+
+💙 Support NineTime on PayPal https://czandor.hu/paypal/ninetime

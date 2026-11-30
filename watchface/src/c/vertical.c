@@ -44,17 +44,17 @@ void update_battery_v(GContext *ctx,uint8_t position,BatteryChargeState battery,
 	  APP_LOG(APP_LOG_LEVEL_DEBUG, "update_battery vpos.x=%d, vpos.y=%d, level:%d, charging:%i, resource:%i",vpos.x,vpos.y,battery.charge_percent,battery.is_plugged,imageresource);
 	#endif 
   draw_bitmap(ctx, imageresource, iconrect, value_appConfigInt[iconVertIndex], value_appConfigInt[iconbgVertIndex]);
-  uint8_t batteryiconpaddings[4]={3,4,3,3};
+  uint8_t batteryiconpaddings[4]={ICON_SIZE(3),ICON_SIZE(4),ICON_SIZE(3),ICON_SIZE(3)};
   if(battery.charge_percent>0 && !battery.is_plugged) 
     draw_rect(ctx,intToColor(value_appConfigInt[iconVertIndex]),GColorClear,(uint8_t[4]){0,0,0,0},GRect(iconrect.origin.x+batteryiconpaddings[3],
                                                                                      iconrect.origin.y+batteryiconpaddings[0],
-                                                                                     battery.charge_percent/((uint16_t)100/(ICON_BATT_WIDTH-(batteryiconpaddings[3]+batteryiconpaddings[1]))),
+                                                                                     battery.charge_percent*(ICON_BATT_WIDTH-(batteryiconpaddings[3]+batteryiconpaddings[1]))/100,
                                                                                      ICON_BATT_HEIGHT-(batteryiconpaddings[0]+batteryiconpaddings[2])));
   char buf[4]; 
   snprintf(buf, sizeof(buf), "%d", battery.charge_percent);
-  write_text2(ctx,buf,0,"",2,GSize(0,100),GRect(vpos.origin.x-10,
-                                                vpos.origin.y+ICON_BATT_HEIGHT+2,
-                                                vpos.size.w+20,
+  write_text2(ctx,buf,0,"",2,GSize(0,100),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
+                                                vpos.origin.y+ICON_BATT_HEIGHT+ICON_TEXT_GAP,
+                                                vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                 30), 
               GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
 }
@@ -69,31 +69,24 @@ void update_date_v(GContext *ctx,uint8_t position,char *name1,uint8_t mday,char 
     fontsize=0;
   }
   if(name1[0] != (char)0) {
-    offset+=write_text2(ctx,name1,fontsize+1,"",0,GSize(0,0), GRect(vpos.origin.x-10,
+    offset+=write_text2(ctx,name1,fontsize+1,"",0,GSize(0,0), GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                                     vpos.origin.y+offset,
-                                                                    vpos.size.w+20,
+                                                                    vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                                     30),
              GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
-    offset+=ICON_MARGIN;
+    offset+=ICON_TEXT_GAP;
   }
   
   GRect iconrect=GRect(((vpos.size.w-ICON_DATE_WIDTH)/2)+vpos.origin.x,vpos.origin.y+offset,ICON_DATE_WIDTH,ICON_DATE_HEIGHT);
   int imageresource=(RESOURCE_ID_IMAGE_DATE);
   draw_bitmap(ctx, imageresource, iconrect, value_appConfigInt[iconVertIndex], value_appConfigInt[iconbgVertIndex]);
-  uint8_t iconpaddings[4]={4,2,3,(mday>9 && mday < 20)?1:2};
-  char buf[3]; 
-  snprintf(buf, sizeof(buf), "%d", mday);
-  write_text2(ctx,buf,0,"",0,GSize(0,0),GRect(iconrect.origin.x+iconpaddings[3],
-                                              iconrect.origin.y+iconpaddings[0],
-                                              ICON_DATE_WIDTH-(iconpaddings[3]+iconpaddings[1]),
-                                              30),
-             GTextAlignmentCenter,value_appConfigInt[iconVertIndex]);
+  draw_date_number(ctx, mday, iconrect, value_appConfigInt[iconVertIndex]);
   offset+=iconrect.size.h;
-  offset+=ICON_MARGIN;
+  offset+=ICON_TEXT_GAP;
   
-  write_text2(ctx,name2,fontsize,"",0,GSize(0,0),GRect(vpos.origin.x-10,
+  write_text2(ctx,name2,fontsize,"",0,GSize(0,0),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                        vpos.origin.y+offset,
-                                                       vpos.size.w+20,
+                                                       vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                        30),
              GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
 }
@@ -105,9 +98,9 @@ void update_week_v(GContext *ctx,uint8_t position,uint8_t type,uint16_t offset){
   struct tm *tick = localtime(&now);
   /*if(verticalIconsSizes[position] && (type == STATUS_V_WEEK_MON_YEAR || type == STATUS_V_WEEK_SUN_YEAR)) {
     snprintf(buf, sizeof(buf), "'%d", tick->tm_year-100);
-    offset+=write_text2(ctx,buf,0,"",0,GSize(0,0), GRect(vpos.origin.x-10,
+    offset+=write_text2(ctx,buf,0,"",0,GSize(0,0), GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                                     vpos.origin.y+offset,
-                                                                    vpos.size.w+20,
+                                                                    vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                                     30),
              GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
     offset+=ICON_MARGIN/2;
@@ -121,21 +114,30 @@ void update_week_v(GContext *ctx,uint8_t position,uint8_t type,uint16_t offset){
     buf[0]=buf[1];
     buf[1]=0;
   }
-  uint8_t iconpaddings[4]={10,2,3,(buf[1]!=0)?1:2};
+#ifdef LARGE_STATUS_FONTS
+  const int16_t side = ICON_SIZE(3);
+  const int16_t top = ICON_SIZE(9);
+  const int16_t bottom = ICON_SIZE(25);
+  draw_icon_number(ctx, buf, GRect(iconrect.origin.x + side, iconrect.origin.y + top,
+                                   iconrect.size.w - 2 * side, bottom - top),
+                   value_appConfigInt[iconVertIndex]);
+#else
+  uint8_t iconpaddings[4]={WEEK_NUMBER_Y,ICON_SIZE(2),3,ICON_SIZE((buf[1]!=0)?1:2)};
   write_text2(ctx,buf,0,"",0,GSize(0,0),GRect(iconrect.origin.x+iconpaddings[3],
                                               iconrect.origin.y+iconpaddings[0],
                                               ICON_DATE_WIDTH-(iconpaddings[3]+iconpaddings[1]),
                                               30),
              GTextAlignmentCenter,value_appConfigInt[iconVertIndex]);
+#endif
   offset+=iconrect.size.h;
   uint8_t day=tick->tm_wday+1;
   if (type == STATUS_V_WEEK_MON) day--;
   if(day == 0) day=7;
   day--;
-  iconrect=GRect(iconrect.origin.x+3+day*3,
-                 iconrect.origin.y+iconrect.size.h-7,
-                 2,
-                 2);
+  iconrect=GRect(iconrect.origin.x+ICON_SIZE(3+day*3),
+                 iconrect.origin.y+ICON_SIZE(27),
+                 ICON_SIZE(2),
+                 ICON_SIZE(2));
   draw_rect(ctx,intToColor(value_appConfigInt[iconVertIndex]),GColorClear,(uint8_t[4]){0,0,0,0} ,iconrect);
 }
 void update_weather_c_v(GContext *ctx,uint8_t position,uint8_t value_weatherIconC,int value_tempCurrent,int value_weatherWindspeed,uint8_t value_weatherHum, char d_error,uint16_t offset){
@@ -150,9 +152,9 @@ void update_weather_c_v(GContext *ctx,uint8_t position,uint8_t value_weatherIcon
   if(verticalIconsSizes[position] || value_tempCurrent==-1000) {
     if(value_weatherWindspeed >= 0){
       snprintf(buf, sizeof(buf), "%d", value_weatherWindspeed);
-      offset+=write_text2(ctx,buf,((verticalIconsSizes[position] && value_tempCurrent==-1000))?0:1,"",0,GSize(0,0),GRect(vpos.origin.x-10,
+      offset+=write_text2(ctx,buf,((verticalIconsSizes[position] && value_tempCurrent==-1000))?0:1,"",0,GSize(0,0),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                     vpos.origin.y+offset,
-                                                    vpos.size.w+20,
+                                                    vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                     30),
                  GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
       offset+=1;
@@ -168,32 +170,32 @@ void update_weather_c_v(GContext *ctx,uint8_t position,uint8_t value_weatherIcon
       }
       buf[ln++]='h';
       buf[ln++]='\0';
-      offset+=write_text2(ctx,buf,((verticalIconsSizes[position] && value_tempCurrent==-1000))?1:2,"",0,GSize(0,0),GRect(vpos.origin.x-10,
+      offset+=write_text2(ctx,buf,((verticalIconsSizes[position] && value_tempCurrent==-1000))?1:2,"",0,GSize(0,0),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                           vpos.origin.y+offset,
-                                                          vpos.size.w+20,
+                                                          vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                           30),
                  GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
       if(d_error == 'w' || d_error == 'd'){
         graphics_context_set_fill_color(ctx,intToColor(value_appConfigInt[iconbgVertIndex]));
         graphics_fill_rect(ctx, GRect(vpos.size.w/2-5,vpos.origin.y+offset-10,9,10), 1, GCornersAll );
-        write_text2(ctx,"x",2,"",0,GSize(0,0),GRect(vpos.size.w/2-5,
+        write_text2(ctx,"x",FONT_MIN_SIZE,"",0,GSize(0,0),GRect(vpos.size.w/2-5,
                                                     vpos.origin.y+offset-10,
                                                     9,
                                                     30),
                     GTextAlignmentCenter,value_appConfigInt[iconVertIndex]);
       }
-      offset+=ICON_MARGIN;
+      offset+=(value_tempCurrent > -1000) ? ICON_TEXT_GAP : ICON_MARGIN;
     }
     if(value_weatherHum < 200){
       snprintf(buf, sizeof(buf), "%d", value_weatherHum);
       
-      offset+=write_text2(ctx,buf,0,"%",2,GSize(0,100),GRect(vpos.origin.x-10,
+      offset+=write_text2(ctx,buf,0,"%",2,GSize(0,100),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                              vpos.origin.y+offset,
-                                                             vpos.size.w+20,
+                                                             vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                              30),
                  GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
       
-      offset+=ICON_MARGIN;
+      offset+=(value_tempCurrent > -1000) ? ICON_TEXT_GAP : ICON_MARGIN;
     }
   }
   if(value_tempCurrent > -1000){
@@ -201,22 +203,22 @@ void update_weather_c_v(GContext *ctx,uint8_t position,uint8_t value_weatherIcon
     int imageresource=(WEATHER_ICONS[value_weatherIconC]);
     draw_bitmap(ctx, imageresource, iconrect, value_appConfigInt[iconVertIndex], value_appConfigInt[iconbgVertIndex]);
     offset+=iconrect.size.h;
-    offset+=3;
+    offset+=(ICON_TEXT_GAP > 3) ? ICON_TEXT_GAP : 3;
     //d_error='w';
     if(d_error == 'w' || d_error == 'd'){
       draw_derror(ctx,value_appConfigInt[iconbgVertIndex],value_appConfigInt[iconVertIndex],GPoint(iconrect.origin.x+ICON_WEATHER_WIDTH-9,iconrect.origin.y+ICON_WEATHER_HEIGHT-10));
       /*graphics_context_set_fill_color(ctx,intToColor(value_appConfigInt[iconbgVertIndex]));
       graphics_fill_rect(ctx, GRect(iconrect.origin.x+ICON_WEATHER_WIDTH-9,iconrect.origin.y+ICON_WEATHER_HEIGHT-10,9,10), 1, GCornersAll );
-      write_text2(ctx,"x",2,"",0,GSize(0,0),GRect(iconrect.origin.x+ICON_WEATHER_WIDTH-9,
+      write_text2(ctx,"x",FONT_MIN_SIZE,"",0,GSize(0,0),GRect(iconrect.origin.x+ICON_WEATHER_WIDTH-9,
                                          iconrect.origin.y+ICON_WEATHER_HEIGHT-10,
                                          9,
                                          30),
                            GTextAlignmentCenter,value_appConfigInt[iconVertIndex]);*/
     }
     snprintf(buf, sizeof(buf), "%d", value_tempCurrent);
-    write_text2(ctx,buf,0,(value_tempCurrent > -100 && value_tempCurrent < 100)?"°":"",1,GSize((value_tempCurrent<-9)?-2:-1,-20),GRect(vpos.origin.x-10,
+    write_text2(ctx,buf,0,(value_tempCurrent > -100 && value_tempCurrent < 100)?"°":"",1,GSize((value_tempCurrent<-9)?-2:-1,-20),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                                                                             vpos.origin.y+offset,
-                                                                                                            vpos.size.w+1+20,
+                                                                                                            vpos.size.w+1+2*VERTICAL_TEXT_MARGIN,
                                                                                                             30),
                GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
   }
@@ -236,21 +238,25 @@ void update_weather_f_v(GContext *ctx,uint8_t position,int value_tempMin, int va
   int imageresource=(WEATHER_ICONS[value_weatherIconF]);
   draw_bitmap(ctx, imageresource, iconrect, value_appConfigInt[iconVertIndex], value_appConfigInt[iconbgVertIndex]);
   offset+=iconrect.size.h;
+#ifdef LARGE_STATUS_FONTS
+  offset+=ICON_TEXT_GAP;
+#else
   offset+=ICON_MARGIN+1-small;
+#endif
   if(d_error == 'w' || d_error == 'd'){
     draw_derror(ctx,value_appConfigInt[iconbgVertIndex],value_appConfigInt[iconVertIndex],GPoint(iconrect.origin.x+ICON_WEATHER_WIDTH-9,iconrect.origin.y+ICON_WEATHER_HEIGHT-10));
     /*graphics_context_set_fill_color(ctx,intToColor(value_appConfigInt[iconbgVertIndex]));
     graphics_fill_rect(ctx, GRect(iconrect.origin.x+ICON_WEATHER_WIDTH-9,iconrect.origin.y+ICON_WEATHER_HEIGHT-10,9,10), 1, GCornersAll );
-    write_text2(ctx,"x",2,"",0,GSize(0,0),GRect(iconrect.origin.x+ICON_WEATHER_WIDTH-9,
+    write_text2(ctx,"x",FONT_MIN_SIZE,"",0,GSize(0,0),GRect(iconrect.origin.x+ICON_WEATHER_WIDTH-9,
                                        iconrect.origin.y+ICON_WEATHER_HEIGHT-10,
                                        9,
                                        30),
                          GTextAlignmentCenter,value_appConfigInt[iconVertIndex]);*/
   }
   snprintf(buf, sizeof(buf), "%d", value_tempMax);
-  offset+=write_text2(ctx,buf,small,"°",small,GSize(small-1,0),GRect(vpos.origin.x-10,
+  offset+=write_text2(ctx,buf,small,"°",small,GSize(small-1,0),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                           vpos.origin.y+offset,
-                                                          vpos.size.w+20,
+                                                          vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                           30),
              GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
   offset+=ICON_MARGIN+1-small;
@@ -260,9 +266,9 @@ void update_weather_f_v(GContext *ctx,uint8_t position,int value_tempMin, int va
                                                                                                          ICON_MARGIN) );
   offset+=ICON_MARGIN*2+1-small;
   snprintf(buf, sizeof(buf), "%d", value_tempMin);
-  offset+=write_text2(ctx,buf,small,"°",small,GSize(small-1,0),GRect(vpos.origin.x-10,
+  offset+=write_text2(ctx,buf,small,"°",small,GSize(small-1,0),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                                           vpos.origin.y+offset,
-                                                          vpos.size.w+20,
+                                                          vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                                           30),
              GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
 }
@@ -279,16 +285,16 @@ void update_steps_v(GContext *ctx,uint8_t position,int steps,uint16_t offset){
 	#endif 
   draw_bitmap(ctx, imageresource, iconrect, value_appConfigInt[iconVertIndex], value_appConfigInt[iconbgVertIndex]);
   offset+=iconrect.size.h;
-  offset+=ICON_MARGIN;
+  offset+=ICON_TEXT_GAP;
   char buf[5]; 
   //int steps=get_storage_int(stepsIndex,0,0);
   if(steps < 1000) snprintf(buf, sizeof(buf), "%d", steps);
   else if(steps < 10000)  snprintf(buf, sizeof(buf), "%d.%dk", steps/1000,(steps%1000)/100);
   else if(steps < 100000) snprintf(buf, sizeof(buf), "%dk", steps/1000);
   else snprintf(buf, sizeof(buf), "%dM", steps/1000000);
-  write_text2(ctx,buf,1,"",0,GSize(0,0),GRect(vpos.origin.x-10,
+  write_text2(ctx,buf,1,"",0,GSize(0,0),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                               vpos.origin.y+offset,
-                                              vpos.size.w+20,
+                                              vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                               30),
              GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
 }
@@ -303,12 +309,12 @@ void update_hr_v(GContext *ctx,uint8_t position,int value_hrbpm,uint16_t offset)
 	#endif 
   draw_bitmap(ctx, imageresource, iconrect, value_appConfigInt[iconVertIndex], value_appConfigInt[iconbgVertIndex]);
   offset+=iconrect.size.h;
-  offset+=ICON_MARGIN;
+  offset+=ICON_TEXT_GAP;
   char buf[4]; 
   snprintf(buf, sizeof(buf), "%i", value_hrbpm);
-  write_text2(ctx,buf,0,"",0,GSize(0,0),GRect(vpos.origin.x-10,
+  write_text2(ctx,buf,0,"",0,GSize(0,0),GRect(vpos.origin.x-VERTICAL_TEXT_MARGIN,
                                               vpos.origin.y+offset,
-                                              vpos.size.w+20,
+                                              vpos.size.w+2*VERTICAL_TEXT_MARGIN,
                                               30),
              GTextAlignmentCenter,value_appConfigInt[colorVertIndex]);
 }
@@ -317,8 +323,11 @@ void update_status_v(GContext *ctx, char downloaderror, bool btConnected, bool s
   int8_t x=(value_appConfigInt[vertPosIndex] == 2)?1:0;
   int16_t y=ICON_STATUS_MARGIN/2;
   #ifdef PBL_ROUND
-  y=42;
+  #ifdef PBL_PLATFORM_GABBRO
+  y=68; // Keep the shared Time 2 icon inside the circular display.
+  #else
   y=45;
+  #endif
   if(((value_appConfigInt[statusPositionIndex]%5)%2)==0) {
     y=PBL_DISPLAY_HEIGHT-ICON_STATUS_HEIGHT-y;
   } 
@@ -354,6 +363,11 @@ void update_status_v(GContext *ctx, char downloaderror, bool btConnected, bool s
     if(!btConnected) {
       resource=RESOURCE_ID_IMAGE_DISCONNECTED;
     }
+#if defined(PBL_PLATFORM_EMERY) || defined(PBL_PLATFORM_GABBRO)
+    if(resource == RESOURCE_ID_IMAGE_SILENT || resource == RESOURCE_ID_IMAGE_DERROR_SILENT) {
+      iconrect.size.w += 1; // One extra column for the tip of the mute slash.
+    }
+#endif
     draw_bitmap(ctx, resource, iconrect, value_appConfigInt[iconVertIndex], value_appConfigInt[iconbgVertIndex]);
   }
 }

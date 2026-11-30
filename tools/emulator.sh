@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 platform="${1:-basalt}"
-case "$platform" in aplite|basalt|chalk|diorite) ;; *) echo 'Unsupported platform.' >&2; exit 1 ;; esac
+case "$platform" in aplite|basalt|chalk|diorite|emery|gabbro) ;; *) echo 'Unsupported platform.' >&2; exit 1 ;; esac
 export PATH="/opt/ninetime-cli/bin:$HOME/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 command -v pebble >/dev/null || { echo 'Install pebble-tool and a Pebble SDK first.' >&2; exit 1; }
 cd "$(dirname "$0")/../watchface"

@@ -1,13 +1,14 @@
 # NineTime
 
 A highly customizable digital and analog watchface for Pebble, created by **Andor Czafik**.
+**NineTime 3.00** adds Pebble Time 2 and Pebble Round 2, with redrawn artwork and larger sidebar and information-row text.
 **NineTime 2.04** keeps mobile icon previews separate from the controls, includes a wrapping section menu with scroll highlighting, and preserves info script language over HTTPS.
 Version 2.02 introduced the redesigned configurator, GPS city names and automatic weather/info refresh on save.
 Version 2.00 replaced the old weather integrations with two services that need no API key:
 Open-Meteo and MET Norway. The source starts from **1.92, the original baseline** for the
 classic Pebble watch family, together with its PHP configurator.
 
-[Original project page](https://czandor.hu/pebble/ninetime/) · [Rebble Appstore](https://apps.rebble.io/en_US/application/59de171d461a8da6ca0025f9)
+[Project page](https://czandor.hu/pebble/ninetime/) · [Pebble App Store](https://apps.repebble.com/59de171d461a8da6ca0025f9)
 
 <p>
   <img src="docs/images/ninetime-preview-1.gif" height="168" alt="NineTime on a rectangular Pebble">
@@ -17,20 +18,20 @@ classic Pebble watch family, together with its PHP configurator.
   <img src="docs/images/ninetime-preview-5.gif" height="168" alt="NineTime on Pebble Time Round">
 </p>
 
-## Supported watches — versions 1.92 and 2.xx
+## Supported watches
 
-| SDK platform | Watches |
-| --- | --- |
-| `aplite` | Pebble (original / Classic), Pebble Steel |
-| `basalt` | Pebble Time, Pebble Time Steel |
-| `chalk` | Pebble Time Round |
-| `diorite` | Pebble 2, including Pebble 2 SE |
+| SDK platform | Watches | NineTime versions |
+| --- | --- | --- |
+| `aplite` | Pebble (original / Classic), Pebble Steel | 1.92 and later |
+| `basalt` | Pebble Time, Pebble Time Steel | 1.92 and later |
+| `chalk` | Pebble Time Round | 1.92 and later |
+| `diorite` | Pebble 2, including Pebble 2 SE | 1.92 and later |
+| `emery` | Pebble Time 2 | 3.00 and later |
+| `gabbro` | Pebble Round 2 | 3.00 and later |
 
 Version 2.xx keeps the target watches and graphics of the original 1.92 project. Health features depend on
 the watch hardware; Pebble 2 SE does not have a heart-rate sensor.
 Platform names follow the [official Pebble hardware reference](https://developer.repebble.com/guides/tools-and-resources/hardware-information/).
-
-**Pebble Time 2 support is planned for version 3.xx.**
 
 ## Features
 
@@ -91,6 +92,7 @@ See the [Open-Meteo free API terms](https://open-meteo.com/en/pricing) and
 | `database/schema.sql` | Database structure without production data |
 | `tools/` | Configuration, validation, secret detection, and source export |
 | `docs/` | Setup notes and original preview images |
+| `store/` | App-store description, version 3.00 release notes, icons, and screenshots |
 
 ## Configure and build
 
@@ -115,8 +117,18 @@ pebble build
 ~~~
 
 The generated `watchface/src/pkjs/site-config.json` is ignored by Git.
-The watchface still targets the original `aplite`, `basalt`, `chalk`, and `diorite` platforms.
-**Pebble Time 2 / Emery support is not implemented in this snapshot.**
+The watchface targets `aplite`, `basalt`, `chalk`, `diorite`, `emery` (Pebble Time 2),
+and `gabbro` (Pebble Round 2).
+The 3.00 preview uses the existing 2.04 settings protocol. On Time 2, the 200 × 228
+layout uses 66 × 84 numerals, larger icons, and a 48 px side column and 44 px row.
+Round 2 uses 72 × 92 numerals and the same icon bitmaps and icon sizes as Time 2.
+Pebble Time uses the same artwork at its original 50 × 64 numeral size.
+The editable vector sources are [digits.svg](watchface/artwork/digits.svg) and
+[icons.svg](watchface/artwork/icons.svg). The hand-drawn icons are in
+[status-pixels.json](watchface/artwork/status-pixels.json), with one character per pixel.
+After editing the artwork, run
+`python tools/export-watch-artwork.py` with Pillow and `rsvg-convert` installed
+to regenerate the Pebble palette PNGs. Use `--check` to compare exports.
 
 ## Run the web configurator
 

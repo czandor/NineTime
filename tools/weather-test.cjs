@@ -152,7 +152,7 @@ saved=saveSettings();saved.calls.length=0;saved.handlers.webviewclosed({response
 check(saved.calls.length === 0, 'closing settings without saving does not refresh');
 
 const pkg = JSON.parse(read('watchface/package.json'));
-check(pkg.version === '2.4.0' && read('web/public/pebble/ninetime/version.txt').trim() === '2.04', 'version 2.04');
+check(pkg.version === '3.0.0' && read('web/public/pebble/ninetime/version.txt').trim() === '2.04', 'Time 2 preview uses the published 2.04 configurator');
 check(/CONFIG_VERSION_MAJOR 2/.test(read('watchface/src/c/const.h')) && /CONFIG_VERSION_MINOR 4/.test(read('watchface/src/c/const.h')), 'watch configuration version');
-check(!pkg.pebble.targetPlatforms.includes('emery'), 'PBT2 remains a future 3.xx port');
+check(pkg.pebble.targetPlatforms.includes('emery'), 'Pebble Time 2 has a native target');
 console.log('Weather JavaScript tests passed: ' + assertions + ' assertions; no external service contacted.');

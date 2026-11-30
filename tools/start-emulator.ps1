@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('aplite', 'basalt', 'chalk', 'diorite')]
+    [ValidateSet('aplite', 'basalt', 'chalk', 'diorite', 'emery', 'gabbro')]
     [string]$Platform = 'basalt',
     [string]$Distro = 'NineTimeSDK'
 )

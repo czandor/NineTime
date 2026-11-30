@@ -530,7 +530,7 @@ static void calculate_vertical_icon_sizes(){
     else return;
   }*/
   uint8_t good_position=7;
-  int8_t maradek=0;
+  int16_t maradek=0;
   int8_t good_maradek=100;
   for(position = 0 ; position < 8 ; position++){
     maradek=(vertheight-get_vertical_icon_fullsizes(states[position])-full_padding);
@@ -614,19 +614,19 @@ static void update_vertical(GContext *ctx,uint8_t position){
       #ifdef PBL_HEALTH
       case STATUS_V_BATT_STEPS:
         update_battery_v(ctx,position,battery,0);
-        if(verticalIconsSizes[position]) update_steps_v(ctx,position,value_steps,VERTICAL_SIZES_NORMAL[STATUS_V_BATT]+ICON_MARGIN);
+        if(verticalIconsSizes[position]) update_steps_v(ctx,position,value_steps,VERTICAL_SIZES_NORMAL[STATUS_V_BATT]+ICON_TEXT_GAP);
         break;
       case STATUS_V_BATT_HR:
         update_battery_v(ctx,position,battery,0);
-        if(verticalIconsSizes[position]) update_hr_v(ctx,position,value_hrbpm,VERTICAL_SIZES_NORMAL[STATUS_V_BATT]+ICON_MARGIN);
+        if(verticalIconsSizes[position]) update_hr_v(ctx,position,value_hrbpm,VERTICAL_SIZES_NORMAL[STATUS_V_BATT]+ICON_TEXT_GAP);
         break;
       case STATUS_V_STEPS_HR:
         update_steps_v(ctx,position,value_steps,0);
-        if(verticalIconsSizes[position]) update_hr_v(ctx,position,value_hrbpm,VERTICAL_SIZES_NORMAL[STATUS_V_STEPS]+ICON_MARGIN);
+        if(verticalIconsSizes[position]) update_hr_v(ctx,position,value_hrbpm,VERTICAL_SIZES_NORMAL[STATUS_V_STEPS]+ICON_TEXT_GAP);
         break;
       case STATUS_V_HR_STEPS:
         update_hr_v(ctx,position,value_hrbpm,0);
-        if(verticalIconsSizes[position]) update_steps_v(ctx,position,value_steps,VERTICAL_SIZES_NORMAL[STATUS_V_HR]+ICON_MARGIN);
+        if(verticalIconsSizes[position]) update_steps_v(ctx,position,value_steps,VERTICAL_SIZES_NORMAL[STATUS_V_HR]+ICON_TEXT_GAP);
         break;
       case STATUS_V_STEPS:
         update_steps_v(ctx,position,value_steps,0);
@@ -767,8 +767,8 @@ static void update_proc_timea(Layer *layer, GContext *ctx) {
   draw_bitmap(ctx, imageresource, GRect(0,0,DIGITWFULL*2,DIGITHFULL*2), colorFACE,colorBG);
   x=DIGITWFULL;
   y=DIGITHFULL;
-  uint8_t upperoffset=30;
-  uint8_t bottomoffset=96;
+  uint8_t upperoffset=30*(DIGITHFULL*2)/140;
+  uint8_t bottomoffset=96*(DIGITHFULL*2)/140;
   if(value_appConfigInt[fontTypeIndex+24] > 0 ){
     char buftime[12]; 
     /*uint8_t h=tick->tm_hour;
@@ -888,7 +888,7 @@ static void update_proc_time(Layer *layer, GContext *ctx,uint8_t digit) {
     uint8_t margin=DIGITWMARGIN*(((digit+1)%2)+1);
     int8_t checkcolordigitoffset=(digit%2)?-1:1;
     if(value_appConfigInt[get_digit_index(bgDigitIndex,digit+checkcolordigitoffset,digitValues[digit+checkcolordigitoffset])] != value_appConfigInt[get_digit_index(bgDigitIndex,digit,digitValues[digit])]) {
-      margin=DIGITHMARGIN;
+      margin=(DIGITWFULL-DIGITW)/2;
     }
     draw_bitmap(ctx, 
               IMAGE_DIGITS[value_appConfigInt[get_digit_index(fontTypeIndex,digit,digitValues[digit])]][digitValues[digit]], 
@@ -1061,13 +1061,18 @@ static void create_hor_layer2(uint8_t num){
 }
 
 static void destroy_layers(){
-  uint8_t i;
-  for (i = 0 ; i < 4 ; i++) layer_destroy(s_time_layer[i]);
+  for (int i = 0; i < 4; i++) {
+    if (s_time_layer[i]) layer_destroy(s_time_layer[i]);
+    s_time_layer[i] = NULL;
+  }
   layer_destroy(s_vert_layer);
   #ifdef PBL_ROUND
     layer_destroy(s_vert_layer2);
   #endif
-  for (i = 0 ; i < 3 ; i++) layer_destroy(s_hor_layer[i]);
+  for (int i = 2; i >= 0; i--) {
+    if (s_hor_layer[i]) layer_destroy(s_hor_layer[i]);
+    s_hor_layer[i] = NULL;
+  }
 }
 static void create_layers(){
   create_time_layers();

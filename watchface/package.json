@@ -11,6 +11,7 @@
         ],
         "displayName": "NineTime",
         "enableMultiJS": true,
+        "manifestVersion": 1,
         "messageKeys": [
             "TYPE",
             "BATTERY",
@@ -634,12 +635,14 @@
             "aplite",
             "basalt",
             "chalk",
-            "diorite"
+            "diorite",
+            "emery",
+            "gabbro"
         ],
         "uuid": "724f7efb-c100-4d5c-b38c-5ad98e7e440e",
         "watchapp": {
             "watchface": true
         }
     },
-    "version": "2.4.0"
+    "version": "3.0.0"
 }

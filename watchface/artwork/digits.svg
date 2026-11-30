@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="490" viewBox="0 0 550 490">
+  <title>NineTime — seven numeral styles for Pebble Time 2</title>
+  <!-- Szögletes -->
+  <svg id="digit-0" x="0" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 11 11 0H39L50 11V53L39 64H11L0 53Z M15 13V51L17 53H33L35 51V13L33 11H17Z"/>
+  </svg>
+  <svg id="digit-1" x="55" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M14 0H30V53H42V64H3V53H16V19H5V8H14Z"/>
+  </svg>
+  <svg id="digit-2" x="110" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 11 11 0H39L50 11V26L39 37H26L15 48V53H50V64H0V44L18 26H33L35 24V13L33 11H17L15 13V19H0Z"/>
+  </svg>
+  <svg id="digit-3" x="165" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 11 11 0H39L50 11V24L45 30 50 36V53L39 64H11L0 53V46H15V51L17 53H33L35 51V38L33 36H19V25H33L35 23V13L33 11H18L15 14V17H0Z"/>
+  </svg>
+  <svg id="digit-4" x="220" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M33 0H47V35H50V46H47V64H33V46H0V34Z M33 18 16 35H33Z"/>
+  </svg>
+  <svg id="digit-5" x="275" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 0H50V11H15V24H39L50 35V53L39 64H11L0 53V47H15V51L17 53H33L35 51V37L33 35H0Z"/>
+  </svg>
+  <svg id="digit-6" x="330" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 11 11 0H38L48 10V16H33V13L31 11H17L15 13V25H39L50 36V53L39 64H11L0 53Z M15 36V51L17 53H33L35 51V38L33 36Z"/>
+  </svg>
+  <svg id="digit-7" x="385" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 0H50V18L32 36V64H17V24H26L35 15V11H15V16H0Z"/>
+  </svg>
+  <svg id="digit-8" x="440" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 11 11 0H39L50 11V24L45 30 50 36V53L39 64H11L0 53V36L5 30 0 24Z M15 13V22L17 24H33L35 22V13L33 11H17Z M15 37V51L17 53H33L35 51V37L33 35H17Z"/>
+  </svg>
+  <svg id="digit-9" x="495" y="0" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 11 11 0H39L50 11V53L39 64H11L0 53V46H15V51L17 53H33L35 51V42L33 40H11L0 29Z M15 13V27L17 29H33L35 27V13L33 11H17Z"/>
+  </svg>
+  <!-- Izometrikus -->
+  <svg id="digit-09" x="0" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 17 25 0 50 17V47L25 64 0 47Z M12 23V41L25 50 38 41V23L25 14Z"/>
+  </svg>
+  <svg id="digit-19" x="55" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 12 17 0 43 18V47L32 55V24L17 13 10 18Z"/>
+  </svg>
+  <svg id="digit-29" x="110" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M1 16.5 25 0 50 16.7V22L35 32V45.5L50 35.5V47.5L25.3 64H24V26.5L35.5 18.8 25 11.8 9.6 22.2Z"/>
+  </svg>
+  <svg id="digit-39" x="165" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0.5 16.333 25 0 50 16.667V48L26 64H24V51L39 41V28.667L24 38.667V25.667L34 19 25 13 10.25 22.833Z"/>
+  </svg>
+  <svg id="digit-49" x="220" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 23 12 18 25 25 32 21 24 15 24 0 50 18V48L39 40V29L24 39Z"/>
+  </svg>
+  <svg id="digit-59" x="275" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 15 22.5 0H24V13L14 19.667 24 26.333 50 9V48L26 64H24V51L39 41V28.667L24 38.667 0 22.667Z"/>
+  </svg>
+  <svg id="digit-69" x="330" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <!-- The 6 and 9 share the same outline, turned 180 degrees. -->
+    <path transform="rotate(180 25 32)" fill-rule="evenodd" d="M0 16.667 25 0 50 16.667V47.333L25 64 0 47.333 10.5 40.333 25 50 39.5 40.333V29.667L25 39.333 0 22.667Z M15 19.667 25 13 35 19.667 25 26.333Z"/>
+  </svg>
+  <svg id="digit-79" x="385" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 17 25 0 50 17V47L39 55V29L24 39V27L37 18 25 12 11 22Z"/>
+  </svg>
+  <svg id="digit-89" x="440" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 17 25 0 50 17V22L36 32 50 42V47L25 64 0 47V42L14 32 0 22Z M15 19 25 26 35 19 25 12Z M15 45 25 52 35 45 25 38Z"/>
+  </svg>
+  <svg id="digit-99" x="495" y="70" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 16.667 25 0 50 16.667V47.333L25 64 0 47.333 10.5 40.333 25 50 39.5 40.333V29.667L25 39.333 0 22.667Z M15 19.667 25 13 35 19.667 25 26.333Z"/>
+  </svg>
+  <!-- Kerek, vastag -->
+  <svg id="digit-0o" x="0" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M25 0C41 0 49 12 49 32S41 64 25 64 1 52 1 32 9 0 25 0Z M25 10C17 10 13 18 13 32S17 54 25 54 37 46 37 32 33 10 25 10Z"/>
+  </svg>
+  <svg id="digit-1o" x="55" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M24 1H33V54H45V64H7V54H20V19C15.7 21.8 11.4 23.6 7 24L4 14C11.4 11.6 19.8 5.9 24 1Z"/>
+  </svg>
+  <svg id="digit-2o" x="110" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 8C5.7 2.9 13.5 0 24 0 38.4 0 47.5 7.4 47.5 17.6 47.5 28.4 36.5 34.4 27 42.5 22.4 46.4 19.2 50.6 18 54H50V64H1V56.4C1 47 14.7 36.5 25.7 27.5 30 24 32.5 20 32.5 17 32.5 12.3 27.3 9.4 22 9.4 16.4 9.4 11 11.6 7.5 16.2Z"/>
+  </svg>
+  <svg id="digit-3o" x="165" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M1 5C8 2 14 0 24 0 38 0 46 7 46 17 46 23 42.5 27.6 36.5 29.8 44.3 32.4 49 37.6 49 45 49 57 40 64 24.5 64 15.4 64 7.5 63 0 61L3 51C10 53 17 54 24 54 30.8 54 34.5 50.9 34.5 45.8 34.5 39.7 29.4 36 23.5 36H13V25H23.5C28.6 25 31.5 22.2 31.5 17.3 31.5 12.7 28 10 22.5 10 16.4 10 11.4 11.8 6 14Z"/>
+  </svg>
+  <svg id="digit-4o" x="220" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M30 0H42V39H50V49H42V64H29V49H0V39C8.5 24.7 19.9 8.5 30 0Z M29 16C23 22.5 17.2 30.5 13 39H29Z"/>
+  </svg>
+  <svg id="digit-5o" x="275" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M9 0H46V11H21L19.9 23.1C33 21.8 49 27 49 43 49 56 39 64 23 64 14 64 5 61 0 58L5 49C10 52 16 54 23 54 32 54 37 50 37 44 37 36 31 33 23 33H6Z"/>
+  </svg>
+  <svg id="digit-6o" x="330" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M45 0L46 11H43C31 11 21 17 18 25 21 23.5 26 23 29 23 42 23 49 30.5 49 42.5 49 55.5 40 64 25 64 9 64 1 54.5 1 40.5 1 16.9 20 0 43 0Z M16 35C15.3 38.6 15.5 42.7 16.5 46.5 18 51 21 54 25.5 54 31.5 54 35.5 49.8 35.5 43.1 35.5 36.9 31.8 33 26 33 22.8 33 19.4 33.8 16 35Z"/>
+  </svg>
+  <svg id="digit-7o" x="385" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 0H49V9C36 26 28 44 26 64H12C14 44 22 25 35 10H0Z"/>
+  </svg>
+  <svg id="digit-8o" x="440" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M25 0C38 0 47 6 47 16 47 23 43 28 37 32 45 36 49 41 49 47 49 58 39 64 25 64 10 64 1 58 1 48 1 41 5 36 13 31 6 27 3 22 3 16 3 6 12 0 25 0Z M25 10C19 10 15 13 15 17 15 21 19 24 26 27 32 24 35 21 35 17 35 13 31 10 25 10Z M24 36C17 39 13 43 13 47 13 52 18 54 25 54 32 54 37 51 37 47 37 43 33 39 24 36Z"/>
+  </svg>
+  <svg id="digit-9o" x="495" y="140" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M6 64V54C24 54 33 47 36 38 31 40 27 41 22 41 9 41 1 34 1 22 1 9 11 0 25 0 41 0 49 10 49 28 49 49 33 64 6 64Z M37 28C37 16 33 10 25 10 18 10 14 15 14 22 14 28 18 31 25 31 29 31 33 30 37 28Z"/>
+  </svg>
+  <!-- MR. Robot -->
+  <svg id="digit-0r" x="0" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-0" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M9.7 18Q9.7 9.7 18 9.7H32Q40.3 9.7 40.3 18V46Q40.3 54.3 32 54.3H18Q9.7 54.3 9.7 46Z" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path fill-rule="evenodd" d="M0 16Q0 0 17 0H33Q50 0 50 16V48Q50 64 33 64H17Q0 64 0 48Z M20 20V43Q20 44 21 44H29Q30 44 30 43V21Q30 20 29 20Z" mask="url(#stripe-0)"/>
+  </svg>
+  <svg id="digit-1r" x="55" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-1" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M3 54.5H45 M4 9.5H15Q22 9.5 22 18V54.5" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path fill-rule="evenodd" d="M4 0H16C27 0 32 7 32 18V45H45V64H3V45H13V19H4Z" mask="url(#stripe-1)"/>
+  </svg>
+  <svg id="digit-2r" x="110" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <defs>
+      <path id="center-2r" d="M-12 10H28.925A11.075 11.075 0 0 1 28.925 32.15H21.15A11.15 11.15 0 0 0 10 43.3V54H62"/>
+    </defs>
+    <mask id="stripe-2" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <use href="#center-2r" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <use href="#center-2r" fill="none" stroke="black" stroke-width="20" mask="url(#stripe-2)"/>
+  </svg>
+  <svg id="digit-3r" x="165" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-3" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M0 10H32Q40 10 40 18V22Q40 32 32 32H15 M32 32Q40 32 40 42V46Q40 54 32 54H0" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path fill-rule="evenodd" d="M0 0H33C44 0 50 7 50 18V22Q50 28 46 32 50 36 50 42V46C50 57 44 64 33 64H0V44H30V42H15V22H30V20H0Z" mask="url(#stripe-3)"/>
+  </svg>
+  <svg id="digit-4r" x="220" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-4" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M10 0V37A6 6 0 0 0 16 43H50 M34 0V64" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path fill-rule="evenodd" d="M0 0H20V32Q20 33 22 33H24V0H44V33H50V53H44V64H24V53H16A16 16 0 0 1 0 37Z" mask="url(#stripe-4)"/>
+  </svg>
+  <svg id="digit-5r" x="275" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <defs>
+      <path id="center-5r" d="M62 10H10V31.85H28.925A11.075 11.075 0 0 1 28.925 54H-12"/>
+    </defs>
+    <mask id="stripe-5" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <use href="#center-5r" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <use href="#center-5r" fill="none" stroke="black" stroke-width="20" mask="url(#stripe-5)"/>
+  </svg>
+  <svg id="digit-6r" x="330" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-6" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M50 10H14A4 4 0 0 0 10 14V50A4 4 0 0 0 14 54H36A4 4 0 0 0 40 50V36A4 4 0 0 0 36 32H20" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path fill-rule="evenodd" d="M14 0H50V20H20V22H36A14 14 0 0 1 50 36V50A14 14 0 0 1 36 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M20 42H30V44H20Z" mask="url(#stripe-6)"/>
+  </svg>
+  <svg id="digit-7r" x="385" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-7" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M0 10H37.5L14 64" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path fill-rule="evenodd" d="M0 0H50L24 64H4L21 20H0Z" mask="url(#stripe-7)"/>
+  </svg>
+  <svg id="digit-8r" x="440" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-8" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M17 9.5H33Q40.5 9.5 40.5 17V23Q40.5 32 32 32H18Q9.5 32 9.5 23V17Q9.5 9.5 17 9.5Z M18 32H32Q40.5 32 40.5 41V47Q40.5 54.5 33 54.5H17Q9.5 54.5 9.5 47V41Q9.5 32 18 32Z" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path fill-rule="evenodd" d="M17 0H33Q50 0 50 16V23Q50 29 46 32 50 35 50 41V48Q50 64 33 64H17Q0 64 0 48V41Q0 35 4 32 0 29 0 23V16Q0 0 17 0Z M20 20H30V22H20Z M20 42H30V44H20Z" mask="url(#stripe-8)"/>
+  </svg>
+  <svg id="digit-9r" x="495" y="210" width="50" height="64" viewBox="0 0 50 64">
+    <mask id="stripe-9" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="64">
+      <rect width="50" height="64" fill="white"/>
+      <path d="M50 10H14A4 4 0 0 0 10 14V50A4 4 0 0 0 14 54H36A4 4 0 0 0 40 50V36A4 4 0 0 0 36 32H20" fill="none" stroke="black" stroke-width="2.15"/>
+    </mask>
+    <path transform="rotate(180 25 32)" fill-rule="evenodd" d="M14 0H50V20H20V22H36A14 14 0 0 1 50 36V50A14 14 0 0 1 36 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0Z M20 42H30V44H20Z" mask="url(#stripe-9)"/>
+  </svg>
+  <!-- Vágott sarkú -->
+  <svg id="digit-0a" x="0" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 18 14 0H35L50 18V46L35 64H14L0 46Z M14 9V41L24 55H36V23L26 9Z"/>
+  </svg>
+  <svg id="digit-1a" x="55" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M15 0H28V55H43V64H0V55H14V18H8V10Z"/>
+  </svg>
+  <svg id="digit-2a" x="110" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 9 6.6 0H42.5L50 9.5V27.5L35.7 46H21V55H50V64H0V46L13.3 28H28.5L35 19.5V9H18L12 18H0Z"/>
+  </svg>
+  <svg id="digit-3a" x="165" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M7 0H50V9L39 24 50 36V54L42 64H8L0 55V46H8L17 55H34V39H14V29L28 9H7Z"/>
+  </svg>
+  <svg id="digit-4a" x="220" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M21 0H42V37H50V46H42V64H28V46H0V27Z M28 16V37H14V31Z"/>
+  </svg>
+  <svg id="digit-5a" x="275" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 0H42V9H14V18H42L50 28V55L43 64H7L0 55V46H11L17 54V55H35V28H0Z"/>
+  </svg>
+  <svg id="digit-6a" x="330" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 18 14 0H42V9H26L14 25V28H42L50 37V55L42 64H8L0 55Z M14 37V55H35V37Z"/>
+  </svg>
+  <svg id="digit-7a" x="385" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 0H50V18L28 46V64H14V41L35 15V9H14V18H0Z"/>
+  </svg>
+  <svg id="digit-8a" x="440" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 9 8 0H35L42 9V26L38 33 50 39V55L42 64H8L0 55V40L5 30 0 24Z M14 9V19L32 27 35 22V12L32 9Z M9 38V50L12 55H35V49L13 32Z"/>
+  </svg>
+  <svg id="digit-9a" x="495" y="280" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M0 9 9 0H42L50 9V45L36 64H8V55H26L35 45V37H9L0 28Z M15 9V28H35V9Z"/>
+  </svg>
+  <!-- Szögletes, tömör -->
+  <svg id="digit-0l" x="0" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V64H2Z M16 13V51H34V13Z"/>
+  </svg>
+  <svg id="digit-1l" x="55" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M7 0H34V51H46V64H7V51H20V13H7Z"/>
+  </svg>
+  <svg id="digit-2l" x="110" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V38H16V51H48V64H2V25H34V13H16V20H2Z"/>
+  </svg>
+  <svg id="digit-3l" x="165" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V64H2V51H34V38H8V25H34V13H2Z"/>
+  </svg>
+  <svg id="digit-4l" x="220" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H16V24H34V0H48V64H34V37H2Z"/>
+  </svg>
+  <svg id="digit-5l" x="275" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V13H16V25H48V64H2V45H16V51H34V38H2Z"/>
+  </svg>
+  <svg id="digit-6l" x="330" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V13H16V25H48V64H2Z M16 38V51H34V38Z"/>
+  </svg>
+  <svg id="digit-7l" x="385" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V64H34V13H16V20H2Z"/>
+  </svg>
+  <svg id="digit-8l" x="440" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V64H2Z M16 13V25H34V13Z M16 38V51H34V38Z"/>
+  </svg>
+  <svg id="digit-9l" x="495" y="350" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M2 0H48V64H2V51H34V38H2Z M16 13V25H34V13Z"/>
+  </svg>
+  <!-- Kerek, vékony -->
+  <svg id="digit-0b" x="0" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M25 0C41 0 49 13 49 32S41 64 25 64 1 51 1 32 9 0 25 0Z M25 8C14 8 9 18 9 32S14 56 25 56 41 46 41 32 36 8 25 8Z"/>
+  </svg>
+  <svg id="digit-1b" x="55" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M31 1V55H43V63H7V55H19.5V24.5L15 29 9 23Z"/>
+  </svg>
+  <svg id="digit-2b" x="110" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M14.8 43.7C6 38.8 1 32 1 23.5 1 10.5 11.1 1 24.3 1 37.5 1 48 10.6 48 23.5 48 33.4 42.5 39.3 34 47.4L24.8 56H47V63H2.5L30.3 35.4C34.5 31.4 37 28.7 37 23.5 37 15.1 32.3 9 24.3 9 16.5 9 12.5 15 12.5 23.5 12.5 29.9 15.6 34.3 21.5 36.7Z"/>
+  </svg>
+  <svg id="digit-3b" x="165" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M5 17C8 6.5 16 0 26 0 37.5 0 47 8.5 47 19.5 47 24.8 45.2 28.4 42.7 30.7 45.6 34.2 47 38.8 47 44 47 55 38.5 64 24.6 64 13.5 64 3.6 56.7 2 46H13C14.6 52.3 19.1 56 24.6 56 31.4 56 36.5 50.6 36.5 44.4 36.5 37.9 32.7 33.5 26.8 31.2 32.6 29.5 36.7 25.1 36.7 19.4 36.7 13.2 32.1 8.5 25.7 8.5 20.6 8.5 17.4 12 16.8 17Z"/>
+  </svg>
+  <svg id="digit-4b" x="220" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M42 0V47H50V55H42V64H34V55H1Z M34 24 18 47H34Z"/>
+  </svg>
+  <svg id="digit-5b" x="275" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M9 1H42V9H16L14 22C22 19 30 19 36 22 44 26 49 33 49 42 49 55 39 64 25 64 14 64 6 59 2 50L9 46C13 52 18 56 25 56 34 56 41 51 41 42S34 28 25 28C19 28 15 30 12 34L6 31Z"/>
+  </svg>
+  <svg id="digit-6b" x="330" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M23 1H34L21 20C23 19 25 19 27 19 40 19 48 28 48 41 48 54 39 64 25 64 11 64 1 55 1 42 1 35 4 29 7 25Z M25 27C16 27 9 33 9 42 9 50 16 56 25 56 34 56 40 50 40 41 40 33 34 27 25 27Z"/>
+  </svg>
+  <svg id="digit-7b" x="385" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M3 3H46L18 64H9L34 11H3Z"/>
+  </svg>
+  <svg id="digit-8b" x="440" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M25 0C35.3 0 43.2 7.5 43.2 17 43.2 22 41 26.3 37.4 29.7 42.8 33.1 46 38.9 46 46.2 46 56.4 37 64 25 64 13 64 4 56.4 4 46.2 4 38.9 7.2 33.1 12.6 29.7 9 26.3 6.8 22 6.8 17 6.8 7.5 14.7 0 25 0Z M25 8A7.5 8.7 0 1 0 25 25.4 7.5 8.7 0 1 0 25 8Z M25 32.7A10.3 11.7 0 1 0 25 56.1 10.3 11.7 0 1 0 25 32.7Z"/>
+  </svg>
+  <svg id="digit-9b" x="495" y="420" width="50" height="64" viewBox="0 0 50 64">
+    <path fill-rule="evenodd" d="M27 64H16L29 45C27 46 25 46 23 46 10 46 2 37 2 24 2 11 11 1 25 1 39 1 49 10 49 23 49 30 46 36 43 40Z M25 38C34 38 41 32 41 23 41 15 34 9 25 9 16 9 10 15 10 24 10 32 16 38 25 38Z"/>
+  </svg>
+</svg>

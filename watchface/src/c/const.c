@@ -9,8 +9,8 @@ uint8_t get_vert_width(){
   return (PBL_DISPLAY_WIDTH-PBL_DISPLAY_OFFSET_X*2)-DIGITWFULL*2;
   #endif
 }
-uint8_t get_vert_height(){
-  return PBL_DISPLAY_HEIGHT-PBL_DISPLAY_OFFSET_Y*0 ;
+uint16_t get_vert_height(){
+  return PBL_DISPLAY_HEIGHT;
 }
 #ifdef PBL_ROUND
 uint8_t get_hor_width_full(){
