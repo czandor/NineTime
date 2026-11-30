@@ -32,6 +32,8 @@ classic Pebble watch family, together with its PHP configurator.
 Version 2.xx keeps the target watches and graphics of the original 1.92 project. Health features depend on
 the watch hardware; Pebble 2 SE does not have a heart-rate sensor.
 Platform names follow the [official Pebble hardware reference](https://developer.repebble.com/guides/tools-and-resources/hardware-information/).
+The Pebble App Store also serves NineTime's `diorite` build to Pebble 2 Duo (`flint`).
+[App Store platform compatibility](https://developer.repebble.com/guides/appstore-publishing/preparing-a-submission/)
 
 ## Features
 
