@@ -1,0 +1,9 @@
+🌡️ Improved Celsius and Fahrenheit switching. If a fresh GPS fix fails, weather can use the phone’s last valid location.
+
+💾 A failed save to the watch now leaves the previous settings active on the phone.
+
+🔄 Weather can update after a custom info script fails or times out. Late responses from superseded requests are discarded.
+
+🕕 Fixed morning-only refresh scheduling and a crash risk when automatic refresh is disabled.
+
+❤️ Custom info scripts now receive heart-rate data even when the step count is zero.

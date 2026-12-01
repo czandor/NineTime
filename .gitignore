@@ -12,7 +12,7 @@
 !/store/
 /store/*
 !/store/info.txt
-!/store/release-notes-3.00.txt
+!/store/release-notes-*.txt
 !/store/icon-small-80.png
 !/store/icon-large-144.png
 !/store/aplite/

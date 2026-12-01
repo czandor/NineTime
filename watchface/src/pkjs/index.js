@@ -1,7 +1,7 @@
 var weather = require('./weather');
 var info = require('./info');
 var vars = require('./vars');
-//var send = require('./send');
+var activeRefreshType = 0;
 
 
 function initStorage(force){
@@ -88,36 +88,16 @@ Pebble.addEventListener('appmessage',
     //var type=msg.payload[0]*1;
     var type=msg.payload.TYPE*1;
     var batt=msg.payload.BATTERY*1;
-    var steps=0;
-    var hrbpm=0;
-    var hrbpmmin=0;
-    var hrbpmmax=0;
-    var lastdata=0;
-    if(msg.payload.STEPS){
-      steps=msg.payload.STEPS*1;
-      hrbpm=msg.payload.HRBPM*1;
-      hrbpmmin=msg.payload.HRBPM_MIN*1;
-      hrbpmmax=msg.payload.HRBPM_MAX*1;
-      lastdata=msg.payload.HEALTH_LASTDATA*1;
-    }
     var h24=msg.payload.H24*1;
     localStorage.setItem('pebbleBatt',batt);
-    localStorage.setItem('pebbleSteps',steps);
-    localStorage.setItem('pebbleHrbpm',hrbpm);
-    localStorage.setItem('pebbleHrbpmMin',hrbpmmin);
-    localStorage.setItem('pebbleHrbpmMax',hrbpmmax);
-    localStorage.setItem('pebbleLastData',lastdata);
+    localStorage.setItem('pebbleSteps', Number(msg.payload.STEPS) || 0);
+    localStorage.setItem('pebbleHrbpm', Number(msg.payload.HRBPM) || 0);
+    localStorage.setItem('pebbleHrbpmMin', Number(msg.payload.HRBPM_MIN) || 0);
+    localStorage.setItem('pebbleHrbpmMax', Number(msg.payload.HRBPM_MAX) || 0);
+    localStorage.setItem('pebbleLastData', Number(msg.payload.HEALTH_LASTDATA) || 0);
     localStorage.setItem('pebbleH24',h24);
     if(type == vars.PKIT_WEATHER || type == vars.PKIT_INFO || type == vars.PKIT_WEATHER_INFO){
-
-      localStorage.setItem('lastRequestType',type);
-      localStorage.setItem('weatherDownloaded','0');
-      localStorage.setItem('infoDownloaded','0');
-      if(type == vars.PKIT_WEATHER) localStorage.setItem('infoDownloaded','1'); // need just weather, set info to already downloaded, will not send because of type=PKIT_WEATHER
-      if(type == vars.PKIT_INFO) localStorage.setItem('weatherDownloaded','1'); // need just info, set weather to already downloaded, will not send because of type=PKIT_INFO
-      if(localStorage.getItem('weatherDownloaded') == "0") weather.downloadWeather();
-      if(localStorage.getItem('infoDownloaded') == "0") info.downloadInfo();
-      //sendDataToPebble();
+      refreshRequestedData(type);
     }
     else if(type == vars.PKIT_INIT){
 
@@ -126,6 +106,26 @@ Pebble.addEventListener('appmessage',
     else void 0;
   }
 );
+
+function refreshRequestedData(type) {
+  var pending = activeRefreshType &&
+    (localStorage.getItem('weatherDownloaded') === '0' || localStorage.getItem('infoDownloaded') === '0');
+  if (pending && (activeRefreshType === type || activeRefreshType === vars.PKIT_WEATHER_INFO)) return;
+
+  var loadWeather = type !== vars.PKIT_INFO;
+  var loadInfo = type !== vars.PKIT_WEATHER;
+  if (pending) {
+    loadWeather = activeRefreshType === vars.PKIT_INFO;
+    loadInfo = activeRefreshType === vars.PKIT_WEATHER;
+    type = vars.PKIT_WEATHER_INFO;
+  }
+  activeRefreshType = type;
+  localStorage.setItem('lastRequestType', type);
+  if (loadWeather || !pending) localStorage.setItem('weatherDownloaded', loadWeather ? '0' : '1');
+  if (loadInfo || !pending) localStorage.setItem('infoDownloaded', loadInfo ? '0' : '1');
+  if (loadWeather) weather.downloadWeather();
+  if (loadInfo) info.downloadInfo();
+}
 
 function showConfiguration(){
   /*var timeout=5;
@@ -204,101 +204,54 @@ Pebble.addEventListener('showConfiguration', function(e) {
   showConfiguration();
 });
 
-Pebble.addEventListener('webviewclosed', function(e) {
+Pebble.addEventListener('webviewclosed', function (event) {
+  var response = event.response;
+  if (typeof response !== 'string' || !response) return;
 
-  var configData = (e.response)?decodeURIComponent(e.response):null;
+  var config;
+  try {
+    config = JSON.parse(response.trim().charAt(0) === '{' ? response : decodeURIComponent(response));
+  } catch (error) {
+    return;
+  }
+  if (!config || typeof config.configIntText !== 'string' || !config.configIntText) return;
 
-  if(configData) {
-    configData = JSON.parse(decodeURIComponent(e.response));
-    
+  var keys = [
+    'configIntText', 'configTextString', 'configMonthnames', 'configDaynames',
+    'configWeatherProvider', 'configWeatherLocation', 'configWeatherLatitude', 'configWeatherLongitude',
+    'configWeatherLanguage', 'configWeatherMetric', 'configForecastEnabled', 'configWeatherLocationEnabled',
+    'configInfoURL', 'configInfoUsePos', 'configInfoData', 'configInfoLanguage', 'configTextStringEnabled'
+  ];
+  var updates = {};
+  keys.forEach(function (key) {
+    if (Object.prototype.hasOwnProperty.call(config, key)) {
+      updates[key] = config[key] === null ? '' : config[key];
+    }
+  });
 
-    
-    // prepare a structure to hold everything we'll send to the watch
-    var dict = {};
-
-   if('configIntText' in configData) {
-      localStorage.setItem('configIntText',configData.configIntText);
-    }
-    if('configTextString' in configData) {
-      localStorage.setItem('configTextString',configData.configTextString);
-    }
-    if('configMonthnames' in configData) {
-      localStorage.setItem('configMonthnames',configData.configMonthnames);
-    }
-    if('configDaynames' in configData) {
-      localStorage.setItem('configDaynames',configData.configDaynames);
-    }
-    if('configWeatherProvider' in configData) {
-      localStorage.setItem('configWeatherProvider',configData.configWeatherProvider);
-    }
-
-    if('configWeatherLocation' in configData) {
-      localStorage.setItem('configWeatherLocation',configData.configWeatherLocation);
-    }
-    if ('configWeatherLatitude' in configData) localStorage.setItem('configWeatherLatitude', configData.configWeatherLatitude === null ? '' : configData.configWeatherLatitude);
-    if ('configWeatherLongitude' in configData) localStorage.setItem('configWeatherLongitude', configData.configWeatherLongitude === null ? '' : configData.configWeatherLongitude);
-    if('configWeatherLanguage' in configData) {
-      localStorage.setItem('configWeatherLanguage',configData.configWeatherLanguage);
-    }
-    if('configWeatherMetric' in configData) {
-      localStorage.setItem('configWeatherMetric',configData.configWeatherMetric);
-    }
-    if('configInfoURL' in configData) {
-      localStorage.setItem('configInfoURL',configData.configInfoURL);
-    }
-    if('configInfoUsePos' in configData) {
-      localStorage.setItem('configInfoUsePos',configData.configInfoUsePos);
-    }
-    if('configInfoData' in configData) {
-      localStorage.setItem('configInfoData',configData.configInfoData);
-    }
-    if('configInfoLanguage' in configData) {
-      localStorage.setItem('configInfoLanguage',configData.configInfoLanguage);
-    }
-    if('configForecastEnabled' in configData) {
-      localStorage.setItem('configForecastEnabled',configData.configForecastEnabled);
-    }
-    if('configTextStringEnabled' in configData) {
-      localStorage.setItem('configTextStringEnabled',configData.configTextStringEnabled);
-    }
-    if('configWeatherLocationEnabled' in configData) {
-      localStorage.setItem('configWeatherLocationEnabled',configData.configWeatherLocationEnabled);
-    }
-    
-    
-    dict[200] = localStorage.getItem('configIntText');
-    if(localStorage.getItem('configTextStringEnabled')=='1') dict[201] = localStorage.getItem('configTextString');
-    if(localStorage.getItem('configMonthnames')) dict[202] = localStorage.getItem('configMonthnames');
-    if(localStorage.getItem('configDaynames')) dict[203] = localStorage.getItem('configDaynames');
-    
-
-
-
-    // Send settings to Pebble watchapp
-    Pebble.sendAppMessage(dict, function(){
-
-
-      // Every successful settings save refreshes weather, including old/cached configurators.
-      var type = vars.PKIT_WEATHER;
-      localStorage.setItem('weatherLastDownload', '0');
-      localStorage.setItem('locationLastDownload', '0');
-      var infoSelected = configData.configInfoEnabled !== 0 && configData.configInfoEnabled !== false && configData.configInfoEnabled !== '0';
-      if(localStorage.getItem('configInfoURL') && infoSelected){
-        type=vars.PKIT_WEATHER_INFO;
-      }
-      localStorage.setItem('lastRequestType',type);
-      localStorage.setItem('weatherDownloaded','0');
-      localStorage.setItem('infoDownloaded',type === vars.PKIT_WEATHER ? '1' : '0');
-      setTimeout(function(){
-        weather.downloadWeather(true);
-        if(localStorage.getItem('infoDownloaded') == '0') info.downloadInfo();
-      },300);
-    }, function() {
-
-    });
-    
-  } else {
-
+  function value(key) {
+    return Object.prototype.hasOwnProperty.call(updates, key) ? updates[key] : localStorage.getItem(key);
   }
 
+  var message = {200: updates.configIntText};
+  if (String(value('configTextStringEnabled')) === '1') message[201] = value('configTextString');
+  if (value('configMonthnames')) message[202] = value('configMonthnames');
+  if (value('configDaynames')) message[203] = value('configDaynames');
+
+  Pebble.sendAppMessage(message, function () {
+    // The phone and watch should use the same settings, even if a transfer fails.
+    keys.forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(updates, key)) localStorage.setItem(key, updates[key]);
+    });
+
+    var infoSelected = config.configInfoEnabled !== 0 && config.configInfoEnabled !== false && config.configInfoEnabled !== '0';
+    var withInfo = infoSelected && !!value('configInfoURL');
+    activeRefreshType = withInfo ? vars.PKIT_WEATHER_INFO : vars.PKIT_WEATHER;
+    localStorage.setItem('lastRequestType', activeRefreshType);
+    localStorage.setItem('weatherDownloaded', '0');
+    localStorage.setItem('infoDownloaded', withInfo ? '0' : '1');
+    if (!withInfo) info.cancelDownload();
+    weather.downloadWeather(true);
+    if (withInfo) info.downloadInfo();
+  }, function () {});
 });

@@ -9,6 +9,8 @@ function weatherCoordinatesValid(latitude, longitude) {
 }
 
 function normalizeWeatherSettings() {
+    var units = settings.weatherMetric;
+    settings.weatherMetric = units === 0 || units === '0' || units === false ? 0 : 1;
     var old = settings.weatherSettings || [];
     var selected = old[settings.weatherProvider] || {};
     var legacy = settings.weatherSchemaVersion !== 2;
@@ -136,7 +138,7 @@ function weatherCurrentEnabled() {
         if (settings.horizontalPositions[a] == STATUS_H_WEATHER_C) return true;
         if (settings.horizontalPositions[a] == STATUS_H_WEATHER_CITY) return true;*/
         if (getVerticalObject(settings.verticalPositions[a]).weather) return true;
-        if (getHorizontalObject(settings.horizontalPositions[a]).weather) return true;
+        if (getHorizontalObject(activeHorizontalPosition(a)).weather) return true;
     }
     return false;
 }
@@ -146,19 +148,19 @@ function weatherForecastEnabled() {
         if (settings.horizontalPositions[a] == STATUS_H_WEATHER_F) return true;
         */
         if (getVerticalObject(settings.verticalPositions[a]).forecast) return true;
-        if (getHorizontalObject(settings.horizontalPositions[a]).forecast) return true;
+        if (getHorizontalObject(activeHorizontalPosition(a)).forecast) return true;
     }
     return false;
 }
 function weatherConditionTextEnabled() {
     for (a=0 ; a<3 ; a++) {
-      if (('weathercondition' in getHorizontalObject(settings.horizontalPositions[a])) && getHorizontalObject(settings.horizontalPositions[a]).weathercondition) return true;
+      if (getHorizontalObject(activeHorizontalPosition(a)).weathercondition) return true;
     }
     return false;
 }
 function weatherLocationEnabled() {
     for (a=0 ; a<3 ; a++) {
-      if (('weatherlocation' in getHorizontalObject(settings.horizontalPositions[a])) && getHorizontalObject(settings.horizontalPositions[a]).weatherlocation) return true;
+      if (getHorizontalObject(activeHorizontalPosition(a)).weatherlocation) return true;
     }
     return false;
 }

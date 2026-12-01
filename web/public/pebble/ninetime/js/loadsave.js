@@ -98,7 +98,7 @@ function loadData(slot) {
       
       if (loaded_settings) {
         try {
-          settings = JSON.parse(loaded_settings);
+          applyProfile(loaded_settings);
 
           status="Load OK";
           if(document.getElementById('loadsaveokbutton')) document.getElementById('loadsaveokbutton').value='OK';
@@ -132,9 +132,7 @@ function loadData(slot) {
     if (!loaded_settings) loaded_settings=localStorage.getItem('settings-'+platform);
     if (loaded_settings) {
       try {
-        settings = JSON.parse(loaded_settings);
-
-        //if (CONFIG_VERSION >= 1.5) setSettingsIntegrity();
+        applyProfile(loaded_settings);
       }catch(e) {
         loaded_settings='';
 
@@ -143,21 +141,26 @@ function loadData(slot) {
     if (!paypal) saveData();
   }
 }
-function setSettingsIntegrity() {
-    normalizeWeatherSettings();
-    ds=JSON.parse(defaultSettings);
-    copyMissingElementsObjects(ds,settings);
-}
-function copyMissingElementsObjects(objFrom,objTo) {
-    for (var key in objFrom) {
-        if (objFrom.hasOwnProperty(key)) {
-            if(!objTo.hasOwnProperty(key)) {
-
-                objTo[key]=JSON.parse(JSON.stringify(objFrom[key]));
-            }
-            if (Array.isArray(objFrom[key]) || (objFrom[key] instanceof Object)) {
-                copyMissingElementsObjects(objFrom[key],objTo[key])
-            }
-        }
+function applyProfile(serialized) {
+    var profile = JSON.parse(serialized);
+    if (!profile || typeof profile !== 'object' || Array.isArray(profile)) {
+        throw new Error('Invalid settings profile');
     }
+    settings = profile;
+    normalizeWeatherSettings();
+    copyMissingElementsObjects(JSON.parse(defaultSettings), settings);
+}
+function copyMissingElementsObjects(defaults, profile) {
+    Object.keys(defaults).forEach(function (key) {
+        var fallback = defaults[key];
+        var value = profile[key];
+        var nested = fallback !== null && typeof fallback === 'object';
+        if (!Object.prototype.hasOwnProperty.call(profile, key) ||
+            (value === null && fallback !== null) ||
+            (nested && (typeof value !== 'object' || Array.isArray(value) !== Array.isArray(fallback)))) {
+            profile[key] = fallback;
+        } else if (nested) {
+            copyMissingElementsObjects(fallback, value);
+        }
+    });
 }

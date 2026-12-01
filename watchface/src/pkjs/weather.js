@@ -65,12 +65,12 @@ function cachedPosition() {
   return null;
 }
 
-function getPosition(callback) {
+function getPosition(callback, force) {
   var latitude = localStorage.getItem('configWeatherLatitude');
   var longitude = localStorage.getItem('configWeatherLongitude');
   if (validPosition(latitude, longitude)) return callback({ latitude: Number(latitude), longitude: Number(longitude) });
   var cached = cachedPosition();
-  if (cached && vars.getEpoch() - Number(localStorage.getItem('locationLastDownload')) < vars.LOCATION_MIN_FREQ) return callback(cached);
+  if (!force && cached && vars.getEpoch() - Number(localStorage.getItem('locationLastDownload')) < vars.LOCATION_MIN_FREQ) return callback(cached);
   if (typeof navigator === 'undefined' || !navigator.geolocation) return callback(cached);
   try { navigator.geolocation.getCurrentPosition(function (position) {
     if (!position.coords || !validPosition(position.coords.latitude, position.coords.longitude)) return callback(cached);
@@ -98,6 +98,7 @@ function validWeather(data) {
 }
 
 function fetchWeather(coords) {
+  if (refreshQueued) return complete();
   if (!coords) return fail();
   var latitude = Number(coords.latitude).toFixed(4);
   var longitude = Number(coords.longitude).toFixed(4);
@@ -113,6 +114,7 @@ function fetchWeather(coords) {
   var url = vars.BASE_SITE_URL + '/weather.php?provider=' + encodeURIComponent(provider) +
     '&latitude=' + latitude + '&longitude=' + longitude + '&language=' + encodeURIComponent(language);
   request(url, function (data) {
+    if (refreshQueued) return complete();
     if (!validWeather(data)) return fail();
     function temperature(celsius) { return Math.round(metric ? celsius : celsius * 1.8 + 32); }
     localStorage.setItem('tempCurrent', temperature(data.current.temperatureC));
@@ -136,13 +138,10 @@ function fetchWeather(coords) {
 
 function downloadWeather(force) {
   if (busy) { if (force) refreshQueued = true; return; }
-  if (force) {
-    localStorage.setItem('weatherLastDownload', '0');
-    localStorage.setItem('locationLastDownload', '0');
-  }
+  if (force) localStorage.setItem('weatherLastDownload', '0');
   busy = true;
   migrateSettings();
-  getPosition(fetchWeather);
+  getPosition(fetchWeather, force);
 }
 
 module.exports.downloadWeather = downloadWeather;

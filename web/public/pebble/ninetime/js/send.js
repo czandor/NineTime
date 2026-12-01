@@ -33,10 +33,16 @@ function sendData() {
       // An installed 1.xx companion cannot understand the new provider identifiers.
       // Keep its existing routing/key/location preferences; server adapters supply new data.
       ['configWeatherProvider', 'configWeatherLocation', 'configWeatherLatitude', 'configWeatherLongitude',
-       'configWeatherLanguage', 'configWeatherMetric'].forEach(function (key) { delete options[key]; });
+       'configWeatherLanguage'].forEach(function (key) { delete options[key]; });
     }
     //void 0;
     if(1 || model != 'qemu_platform_basalt') document.location = return_to + encodeURIComponent(JSON.stringify(options));
+}
+
+function activeHorizontalPosition(slot) {
+    if (slot > 0 && !(settings.horizontal2Show > 0)) return STATUS_H_NONE;
+    if (slot === 2 && settings.horizontalPositions[1] == STATUS_H_NONE) return STATUS_H_NONE;
+    return settings.horizontalPositions[slot];
 }
 
 function buildIntStr() {
@@ -45,17 +51,15 @@ function buildIntStr() {
     var data=new Array(intStorageLastIndex-intStorageStartIndex+1);
     var i;
     for (i = 0 ; i < data.length ; i++) data[i]=0;
-    data[infoDownloadFreqIndex+offset]=settings.info[settings.infoType].period;
+    var script = settings.info[settings.infoType];
+    data[infoDownloadFreqIndex+offset]=script.urlOK ? script.period : 0;
     data[weatherDownloadFreqIndex+offset]=settings.weatherSettings[settings.weatherProvider].refreshTime;
     data[statusPositionIndex+offset]=settings.statusPosition+settings.statusShow*5;
     data[vertPosIndex+offset]=settings.verticalPosition;
     data[horPosIndex+offset]=settings.horizontalPosition;
     for(i=0 ; i < 3 ; i++) {
         data[positionsVIndex+offset+i]=settings.verticalPositions[i];
-        hpos=settings.horizontalPositions[i];
-        if (i==2 && (settings.horizontalPositions[1] == STATUS_H_NONE || settings.horizontal2Show == 0)) hpos=STATUS_H_NONE;
-        if (i==1 && settings.horizontal2Show == 0) hpos=STATUS_H_NONE;
-        data[positionsHIndex+offset+i]=hpos;
+        data[positionsHIndex+offset+i]=activeHorizontalPosition(i);
     }
     data[positionsHIndex+offset+3]=settings.horizontal2Seconds[0]+((settings.horizontal2Show==2)?30:0);
     data[positionsHIndex+offset+4]=settings.horizontal2Seconds[1]+settings.verticalSecondsShow*15;
@@ -180,6 +184,9 @@ function buildIntStr() {
     //void 0;
     var str='';
     for(i=0 ; i < data.length ; i++){
+        var value = Number(data[i]);
+        if (!isFinite(value) || value < 0 || value % 1 !== 0) value = 0;
+        var charcode;
         if(CONFIG_VERSION >= 1.92) {
          /*
          40(48)-59(57)     20(10)
@@ -187,7 +194,7 @@ function buildIntStr() {
          97(97)-126(122)   30(26)
          78(62)
 		   */
-            charcode=data[i]+40;
+            charcode=value+40;
             if(charcode > 59) charcode+=4;
             if(charcode > 91) charcode+=5;
             if(charcode > 126){
@@ -196,7 +203,7 @@ function buildIntStr() {
             }
         }
         else{
-           charcode=data[i]+48;
+           charcode=value+48;
            if (charcode > 126 || charcode < 48) {
 
                charcode=48;

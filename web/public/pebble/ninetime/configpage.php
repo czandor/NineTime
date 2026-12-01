@@ -30,7 +30,8 @@ $platform=$_SESSION["platform"]=(isset($_GET['platform']))?$_GET['platform']:"";
 $PBL_HEALTH=in_array($platform, ['basalt', 'chalk', 'diorite', 'emery', 'flint'], true)?1:0;
 $PBL_COLOR=($platform=='basalt'||$platform=='chalk'||$platform=='emery')?1:0;
 $model=$_SESSION["model"]=(isset($_GET['model']))?$_GET['model']:"";
-$PBL_HR=$platform=='flint'?0:substr_count($model,"_hr_")+substr_count($model,"qemu_platform_diorite");
+$PBL_HR=(int)($platform==='emery' || ($platform!=='flint' &&
+    (strpos($model, '_hr_')!==false || strpos($model, 'qemu_platform_diorite')!==false)));
 $h24=$_SESSION["h24"]=(isset($_GET['h24']))?($_GET['h24']*1):0;
 if($h24 > 1) $h24=0;
 $return_to=$_SESSION["return_to"]=isset($_GET['return_to'])?$_GET['return_to']:"pebblejs://close#";

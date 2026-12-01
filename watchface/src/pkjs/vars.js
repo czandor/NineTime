@@ -13,18 +13,26 @@ var WEATHER_MIN_FREQ=15*60; // Current conditions and forecast use one cached re
 var LOCATION_MIN_FREQ=8*60; //seconds
 
 var xhrRequest = function (url, type, callback,postdata) {
-  var xhr = new XMLHttpRequest();
-  xhr.onload = function () {
-    callback(this.responseText);
-  };
-  xhr.open(type, url);
-  if(postdata && type == 'POST') {
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.send(postdata);
+  var finished = false;
+  function finish(response) {
+    if (finished) return;
+    finished = true;
+    callback(response);
   }
-  else xhr.send();
-
-}; 
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open(type, url);
+    xhr.timeout = 25000;
+    xhr.onload = function () {
+      finish(xhr.status >= 200 && xhr.status < 300 ? xhr.responseText : null);
+    };
+    xhr.onerror = xhr.onabort = xhr.ontimeout = function () { finish(null); };
+    if (postdata && type === 'POST') xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.send(postdata || null);
+  } catch (error) {
+    finish(null);
+  }
+};
 
 function locationdatafix(position){
   var positionObject = {};

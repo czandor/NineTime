@@ -61,7 +61,7 @@ function showInfoHelp() { document.getElementById('infohelp').style.display=''; 
 function hideInfoHelp() { document.getElementById('infohelp').style.display='none'; }
 function infoEnabled() {
     for (var i=0; i<3; i++) {
-        if (getVerticalObject(settings.verticalPositions[i]).info || getHorizontalObject(settings.horizontalPositions[i]).info) return true;
+        if (getVerticalObject(settings.verticalPositions[i]).info || getHorizontalObject(activeHorizontalPosition(i)).info) return true;
     }
     return false;
 }

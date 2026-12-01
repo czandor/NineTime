@@ -380,7 +380,7 @@ static void load_storage(int what){
   // weatherIconF
   if((what == allIndex || what == weatherIconFIndex) && persist_exists(weatherIconFIndex)) value_weatherIconF=persist_read_int(weatherIconFIndex);
   // weatherIconC
-  if((what == allIndex || what == weatherIconFIndex) && persist_exists(weatherIconFIndex)) value_weatherIconC=persist_read_int(weatherIconCIndex);
+  if((what == allIndex || what == weatherIconCIndex) && persist_exists(weatherIconCIndex)) value_weatherIconC=persist_read_int(weatherIconCIndex);
   // tempCurrent
   if((what == allIndex || what == tempCurrentIndex) && persist_exists(tempCurrentIndex)) value_tempCurrent=persist_read_int(tempCurrentIndex);
   // tempMax
@@ -1150,18 +1150,16 @@ static void messaging_requestData(uint8_t type) {
 static uint32_t get_data_downloaded_time(uint8_t freq){
   time_t now = time(NULL);
   uint32_t period=get_period(freq);
-  uint32_t newtime=now;
-  if(freq <= 60) newtime=((now)/period)*period;
-  else{
-    struct tm *tick = localtime(&now);
-    int offsethour=0;
-    if(tick->tm_hour >= eveningHour) offsethour+=tick->tm_hour - eveningHour;
-    if(tick->tm_hour < morningHour) offsethour+=tick->tm_hour+(24-eveningHour);
-    if(freq == 62) offsethour+=12;
-    if(tick->tm_hour >= morningHour && tick->tm_hour < eveningHour) offsethour+=tick->tm_hour-morningHour;
-    newtime=now-(offsethour*60*60+tick->tm_min*60+tick->tm_sec);
+  if (!period) return now;
+  if (freq <= 60) return now - now % period;
+
+  struct tm *tick = localtime(&now);
+  int anchor_hour = morningHour;
+  if (freq == 61 && (tick->tm_hour < morningHour || tick->tm_hour >= eveningHour)) {
+    anchor_hour = eveningHour;
   }
-  return newtime;
+  int hours_since_anchor = (tick->tm_hour - anchor_hour + 24) % 24;
+  return now - (hours_since_anchor * 3600 + tick->tm_min * 60 + tick->tm_sec);
 }
 static void set_weather_downloaded(){
   value_weatherLastDownload=get_data_downloaded_time(value_appConfigInt[weatherDownloadFreqIndex]);
